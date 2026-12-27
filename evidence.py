@@ -20,7 +20,10 @@ class Engine:
                 "SELECT count(*) FROM events WHERE nameDest=? AND step<?",
                 (t.nameDest, t.step),
             ).fetchone()[0]
-        x = features(pd.DataFrame([{**t.model_dump(), "prior": n}]))
+        x = features(
+            pd.DataFrame([{**t.model_dump(), "prior": n}]),
+            hourly="hour_sin" in self.model.feature_names_in_,
+        )
         p = float(
             self.cal.predict_proba(logits(self.model.predict_proba(x)[:, 1]))[0, 1]
         )

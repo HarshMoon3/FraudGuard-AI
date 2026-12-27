@@ -48,7 +48,7 @@ def load(path, fraction=1.0):
     return d
 
 
-def features(d):
+def features(d, *, hourly=False):
     x = pd.DataFrame(index=d.index)
     x["log_amount"] = np.log1p(d.amount)
     x["round_hundred"] = d.amount % 100 == 0
@@ -64,6 +64,11 @@ def features(d):
             pd.MultiIndex.from_frame(d[["nameDest", "step"]])
         ).to_numpy()
     x["log_previous_incoming"] = np.log1p(counts)
+    if hourly:
+        # Periodic position only. Absolute step would memorize simulation age.
+        angle = (d.step % 24) * (2 * np.pi / 24)
+        x["hour_sin"] = np.sin(angle)
+        x["hour_cos"] = np.cos(angle)
     return x.astype("float32")
 
 

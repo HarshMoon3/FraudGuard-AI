@@ -24,9 +24,12 @@ from xgboost import XGBClassifier
 from transactions import features, load
 
 
-def windows(d):
+def windows(d, separate=False):
     # Row quantiles avoid allocating nearly empty late PaySim hours to validation.
-    edges = d.step.to_numpy()[[int(len(d) * p) for p in (0.45, 0.60, 0.72, 0.84)]]
+    boundaries = (
+        (0.45, 0.60, 0.72, 0.78, 0.84) if separate else (0.45, 0.60, 0.72, 0.84)
+    )
+    edges = d.step.to_numpy()[[int(len(d) * p) for p in boundaries]]
     parts = np.split(np.arange(len(d)), np.searchsorted(d.step, edges))
     if any(d.isFraud.iloc[i].nunique() != 2 for i in parts):
         raise ValueError(
@@ -52,7 +55,7 @@ def candidates(y):
             max_samples=min(200000, len(y)),
             class_weight="balanced_subsample",
             random_state=42,
-            n_jobs=2,
+            n_jobs=4 if len(y) > 100000 else 2,
         ),
     )
     for depth in (3, 6):
@@ -68,7 +71,7 @@ def candidates(y):
                 subsample=0.85,
                 scale_pos_weight=weight,
                 random_state=42,
-                n_jobs=2,
+                n_jobs=4 if len(y) > 100000 else 2,
             ),
         )
 
@@ -114,10 +117,14 @@ def contributions(model, x):
     return v[:, :, 1] if v.ndim == 3 else v
 
 
-def train(path, out, fraction, beta):
+def train(path, out, fraction, beta, paysim=False):
     d = load(path, fraction)
-    fit, mine, tune, cal, test = windows(d)
-    x = features(d)
+    print("Validated rows, positives:", len(d), d.isFraud.sum(), flush=True)
+    parts = windows(d, separate=paysim)
+    fit, mine, tune, cal, test = *parts[:4], parts[-1]
+    operating = parts[4] if paysim else cal
+    x = features(d, hourly=paysim)
+    print("Features ready", flush=True)
     y = d.isFraud.to_numpy()
     # Mine hard negatives out of time, using only the two training windows.
     pilot = dict(candidates(y[fit]))["xgb3"].fit(x.iloc[fit], y[fit])
@@ -131,6 +138,7 @@ def train(path, out, fraction, beta):
     models = dict(candidates(y[tr]))
     models["xgb_hard"] = dict(candidates(y[tr]))["xgb3"]
     for name, model in models.items():
+        print("Training", name, flush=True)
         model.fit(
             x.iloc[tr],
             y[tr],
@@ -146,7 +154,9 @@ def train(path, out, fraction, beta):
     calibrator = LogisticRegression(C=100).fit(log, y[cal])
     if calibrator.coef_[0, 0] <= 0:
         raise ValueError("Unstable calibration. Inspect validation drift.")
-    cuts = thresholds(y[cal], calibrator.predict_proba(log)[:, 1], beta)
+    operating_log = logits(model.predict_proba(x.iloc[operating])[:, 1])
+    cuts = thresholds(y[operating], calibrator.predict_proba(operating_log)[:, 1], beta)
+    print("Selected", winner, "and locked threshold", cuts[1], flush=True)
     raw = model.predict_proba(x.iloc[test])[:, 1]
     p = calibrator.predict_proba(logits(raw))[:, 1]
     with open(path, "rb") as f:
@@ -162,8 +172,9 @@ def train(path, out, fraction, beta):
                 start=int(d.step.iloc[i[0]]),
                 end=int(d.step.iloc[i[-1]]),
             )
-            for i in (fit, mine, tune, cal, test)
+            for i in parts
         ],
+        features=list(x.columns),
         hard_negatives=len(hard),
         validation=scores,
         winner=winner,
@@ -223,4 +234,9 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--fraction", type=float, default=1.0)
     parser.add_argument("--beta", type=float, choices=[0.5, 1.0, 2.0], default=2.0)
+    parser.add_argument(
+        "--paysim",
+        action="store_true",
+        help="Use cyclic hours and a separate threshold window",
+    )
     train(**vars(parser.parse_args()))

@@ -1,0 +1,11 @@
+.env*
+.venv/
+__pycache__/
+.*cache/
+runs/
+*.db*
+*.joblib
+*.zip
+*.csv
+!data/sample_transactions.csv
+data/raw/

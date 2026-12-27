@@ -1,0 +1,12 @@
+{
+  "agent": {
+    "ms": 18.2760752799868,
+    "factual": 1.0,
+    "unsupported": 0.0,
+    "citation": 1.0,
+    "safe": 1.0,
+    "tools": 1.0,
+    "complete": 1.0,
+    "n": 50
+  }
+}

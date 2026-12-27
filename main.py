@@ -14,7 +14,8 @@ from evidence import Engine, graph
 from retrieval import Policies
 from transactions import Transaction
 
-logger=logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
+
 
 class Case(Transaction):
     transaction_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")

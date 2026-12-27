@@ -1,0 +1,9 @@
+[
+ ["F01","Fraud prevention","For suspected fraud preserve transaction evidence and refer uncertain cases for human review."],
+ ["P02","Payment security","For an unfamiliar payment or transfer ask a reviewer to verify the payment channel and authorization."],
+ ["T03","Transaction monitoring","Investigate repeated transfers, rapid cash out activity and unusual receiver frequency using earlier records."],
+ ["A04","Account security","Account takeover reports require an identity check by an authorized reviewer. Never request a password."],
+ ["B05","Buyer seller protection","For buyer or seller protection requests collect proof of delivery and purchase documentation."],
+ ["D06","Dispute handling","For a dispute or refund request preserve the case timeline and route it to the disputes team."],
+ ["R07","Risk assessment","High or critical model risk warrants human review. A score alone cannot confirm fraud."]
+]

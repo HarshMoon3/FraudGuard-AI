@@ -1,0 +1,132 @@
+{
+  "api_replays": 20,
+  "recomputed_metrics": {
+    "accuracy": 0.9971572863651691,
+    "precision": 0.7581967213114754,
+    "recall": 0.4127416955875062,
+    "f1": 0.5345104333868379,
+    "roc_auc": 0.974768672341871,
+    "average_precision": 0.5681451860038972,
+    "pr_auc": 0.5690291322505266,
+    "fpr": 0.0005225771022656817,
+    "brier": 0.002791652609757348,
+    "tn": 1015587,
+    "fp": 531,
+    "fn": 2369,
+    "tp": 1665
+  },
+  "by_simulation_day": [
+    {
+      "day": 16,
+      "rows": 219183,
+      "frauds": 90,
+      "alerts": 49,
+      "caught": 18
+    },
+    {
+      "day": 17,
+      "rows": 425766,
+      "frauds": 320,
+      "alerts": 206,
+      "caught": 136
+    },
+    {
+      "day": 18,
+      "rows": 20999,
+      "frauds": 268,
+      "alerts": 202,
+      "caught": 140
+    },
+    {
+      "day": 19,
+      "rows": 11300,
+      "frauds": 256,
+      "alerts": 131,
+      "caught": 121
+    },
+    {
+      "day": 20,
+      "rows": 19727,
+      "frauds": 236,
+      "alerts": 136,
+      "caught": 104
+    },
+    {
+      "day": 21,
+      "rows": 24593,
+      "frauds": 272,
+      "alerts": 127,
+      "caught": 107
+    },
+    {
+      "day": 22,
+      "rows": 53437,
+      "frauds": 256,
+      "alerts": 174,
+      "caught": 94
+    },
+    {
+      "day": 23,
+      "rows": 51012,
+      "frauds": 216,
+      "alerts": 156,
+      "caught": 83
+    },
+    {
+      "day": 24,
+      "rows": 32709,
+      "frauds": 280,
+      "alerts": 113,
+      "caught": 107
+    },
+    {
+      "day": 25,
+      "rows": 57853,
+      "frauds": 240,
+      "alerts": 201,
+      "caught": 113
+    },
+    {
+      "day": 26,
+      "rows": 13885,
+      "frauds": 272,
+      "alerts": 111,
+      "caught": 104
+    },
+    {
+      "day": 27,
+      "rows": 8578,
+      "frauds": 280,
+      "alerts": 131,
+      "caught": 109
+    },
+    {
+      "day": 28,
+      "rows": 14661,
+      "frauds": 248,
+      "alerts": 112,
+      "caught": 103
+    },
+    {
+      "day": 29,
+      "rows": 54890,
+      "frauds": 260,
+      "alerts": 119,
+      "caught": 101
+    },
+    {
+      "day": 30,
+      "rows": 11287,
+      "frauds": 268,
+      "alerts": 119,
+      "caught": 116
+    },
+    {
+      "day": 31,
+      "rows": 272,
+      "frauds": 272,
+      "alerts": 109,
+      "caught": 109
+    }
+  ]
+}

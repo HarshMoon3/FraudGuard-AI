@@ -1,22 +1,27 @@
 """Run once per version. Reserve the final time window for the frozen winner."""
 
-import argparse, json, sqlite3, hashlib
+import argparse
+import hashlib
+import json
+import sqlite3
 from pathlib import Path
+
 import joblib
+import matplotlib
 import numpy as np
 import pandas as pd
-import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import shap
 from sklearn import metrics as m
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
-from transactions import load, features
+
+from transactions import features, load
 
 
 def windows(d):

@@ -1,10 +1,12 @@
 import sqlite3
 from contextlib import closing
+
+import joblib
 import networkx as nx
 import pandas as pd
-import joblib
-from transactions import features
+
 from train import contributions, logits
+from transactions import features
 
 
 class Engine:

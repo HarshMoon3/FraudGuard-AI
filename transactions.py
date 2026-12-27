@@ -1,9 +1,10 @@
 """PaySim input contract. The same feature function runs at fit and inference."""
 
+from typing import Annotated, Literal, get_args
+
 import numpy as np
 import pandas as pd
-from pydantic import BaseModel, Field, ConfigDict
-from typing import Literal, Annotated, get_args
+from pydantic import BaseModel, ConfigDict, Field
 
 Kind = Literal["PAYMENT", "TRANSFER", "CASH_OUT", "CASH_IN", "DEBIT"]
 Account = Annotated[str, Field(pattern=r"^[CM][0-9]{1,20}$")]

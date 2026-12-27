@@ -1,10 +1,13 @@
 """Local retrieval. Ollama may select evidence IDs, never author evidence."""
 
-import json, os, re
+import json
+import os
+import re
 from pathlib import Path
+
+import faiss
 import httpx
 import numpy as np
-import faiss
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 
